@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Mac system files
+.DS_Store
+
+# Editor files
+.vscode/

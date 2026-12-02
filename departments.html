@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments Management - ADMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">A</div>
+                <div>
+                    <h2>ADMS</h2>
+                    <span>Student Management</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="students.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        Students
+                    </a>
+
+                    <a href="courses.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        Courses
+                    </a>
+
+                    <a href="departments.html" class="nav-link active">
+                        <span class="nav-icon">▥</span>
+                        Departments
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button id="logoutButton" class="sidebar-logout">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOP BAR -->
+            <header class="admin-topbar">
+
+                <div>
+                    <span class="topbar-label">
+                        ADMINISTRATION / DEPARTMENTS
+                    </span>
+
+                    <h2>Departments Management</h2>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+
+            </header>
+
+            <div class="dashboard-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <section class="welcome-panel">
+
+                    <div>
+                        <span class="welcome-tag">DEPARTMENT RECORDS</span>
+
+                        <h2>Manage Departments</h2>
+
+                        <p>
+                            View, search, add, and update department
+                            information in your database.
+                        </p>
+                    </div>
+
+                    <div class="welcome-icon">▥</div>
+
+                </section>
+
+                <!-- SEARCH AND ACTIONS -->
+                <div class="student-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search department name..."
+                    >
+
+                    <button id="searchButton">Search</button>
+
+                    <button id="refreshButton">Refresh</button>
+
+                    <button id="showAddForm">+ Add Department</button>
+
+                </div>
+
+                <!-- ADD DEPARTMENT FORM -->
+                <section id="addDepartmentForm" class="student-form" hidden>
+
+                    <h3>Add New Department</h3>
+
+                    <form id="departmentForm">
+
+                        <label for="departmentName">
+                            Department Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="departmentName"
+                            placeholder="Enter department name"
+                            required
+                        >
+
+                        <button type="submit" id="saveDepartmentButton">
+                            Save Department
+                        </button>
+
+                        <button type="button" id="cancelAddForm">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- EDIT DEPARTMENT FORM -->
+                <section id="editDepartmentForm" class="student-form" hidden>
+
+                    <h3>Edit Department</h3>
+
+                    <form id="updateDepartmentForm">
+
+                        <input type="hidden" id="editDepartmentId">
+
+                        <label for="editDepartmentName">
+                            Department Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editDepartmentName"
+                            placeholder="Enter department name"
+                            required
+                        >
+
+                        <button type="submit" id="updateDepartmentButton">
+                            Update Department
+                        </button>
+
+                        <button type="button" id="cancelEditForm">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- STATUS MESSAGE -->
+                <p id="departmentMessage"></p>
+
+                <!-- DEPARTMENTS TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Department ID</th>
+                                <th>Department Name</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="departmentsTable">
+                            <tr>
+                                <td colspan="4">
+                                    Loading departments...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="recordCount"></p>
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <span>ADMS Student Management System</span>
+                    <span>Powered by Supabase</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- SUPABASE AND JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/departments.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Management - ADMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">A</div>
+                <div>
+                    <h2>ADMS</h2>
+                    <span>Student Management</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <nav class="sidebar-nav">
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="students.html" class="nav-link active">
+                        <span class="nav-icon">♙</span>
+                        Students
+                    </a>
+
+                    <a href="courses.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        Courses
+                    </a>
+
+                    <a href="departments.html" class="nav-link">
+                        <span class="nav-icon">▥</span>
+                        Departments
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="sidebar-logout">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <span class="topbar-label">ADMINISTRATION / STUDENTS</span>
+                    <h2>Students Management</h2>
+                </div>
+
+               <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <section class="welcome-panel">
+                    <div>
+                        <span class="welcome-tag">STUDENT RECORDS</span>
+                        <h2>Manage Students</h2>
+                        <p>
+                            View, search, add, and update student information
+                            in your database.
+                        </p>
+                    </div>
+
+                    <div class="welcome-icon">♙</div>
+                </section>
+
+                <!-- SEARCH AND ACTIONS -->
+                <div class="student-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name or student number..."
+                    >
+
+                    <button id="searchButton">Search</button>
+                    <button id="refreshButton">Refresh</button>
+                    <button id="showAddForm">+ Add Student</button>
+
+                </div>
+
+                <!-- ADD STUDENT FORM -->
+                <section id="addStudentForm" class="student-form" hidden>
+
+                    <h3>Add New Student</h3>
+
+                    <form id="studentForm">
+
+                        <label for="studentNo">Student Number</label>
+                        <input type="text" id="studentNo" required>
+
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+
+                        <label for="course">Course</label>
+                        <input type="text" id="course" required>
+
+                        <label for="yearLevel">Year Level</label>
+                        <select id="yearLevel" required>
+                            <option value="">Select Year Level</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+
+                        <button type="submit" id="saveStudentButton">
+                            Save Student
+                        </button>
+
+                        <button type="button" id="cancelAddForm">
+                            Cancel
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- EDIT STUDENT FORM -->
+                <section id="editStudentForm" class="student-form" hidden>
+
+                    <h3>Edit Student</h3>
+
+                    <form id="updateStudentForm">
+
+                        <input type="hidden" id="editStudentId">
+
+                        <label for="editStudentNo">Student Number</label>
+                        <input type="text" id="editStudentNo" required>
+
+                        <label for="editFirstName">First Name</label>
+                        <input type="text" id="editFirstName" required>
+
+                        <label for="editLastName">Last Name</label>
+                        <input type="text" id="editLastName" required>
+
+                        <label for="editCourse">Course</label>
+                        <input type="text" id="editCourse" required>
+
+                        <label for="editYearLevel">Year Level</label>
+                        <select id="editYearLevel" required>
+                            <option value="">Select Year Level</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" required>
+
+                        <button type="submit" id="updateStudentButton">
+                            Update Student
+                        </button>
+
+                        <button type="button" id="cancelEditForm">
+                            Cancel
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- STATUS MESSAGE -->
+                <p id="studentMessage"></p>
+
+                <!-- STUDENTS TABLE -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Number</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Course</th>
+                                <th>Year Level</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTable">
+                            <tr>
+                                <td colspan="8">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p id="recordCount"></p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- SUPABASE AND JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/students.js"></script>
+
+</body>
+</html>

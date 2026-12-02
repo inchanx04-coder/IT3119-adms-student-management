@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ADMS Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">A</div>
+                <div>
+                    <h2>ADMS</h2>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link active">
+                        <span class="nav-icon">▦</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="students.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        <span>Students</span>
+                    </a>
+
+                    <a href="courses.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        <span>Courses</span>
+                    </a>
+
+                    <a href="departments.html" class="nav-link">
+                        <span class="nav-icon">▣</span>
+                        <span>Departments</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="sidebar-logout" type="button">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </button>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    ADMS System Online
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <p class="topbar-label">ADMINISTRATION / OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <span>System Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="welcome-panel">
+                    <div>
+                        <span class="welcome-tag">WELCOME BACK</span>
+                        <h2>Student Management System</h2>
+                        <p>Manage your students, courses, and departments in one place.</p>
+                    </div>
+
+                    <div class="welcome-icon">🎓</div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Summary of your academic records</p>
+                    </div>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="dashboard-cards">
+
+                    <div class="dashboard-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon students-icon">♙</div>
+                            <span class="stat-label">STUDENTS</span>
+                        </div>
+
+                        <h3>Total Students</h3>
+                        <p id="studentCount">Loading...</p>
+                        <span class="stat-description">Registered student records</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon courses-icon">▤</div>
+                            <span class="stat-label">COURSES</span>
+                        </div>
+
+                        <h3>Total Courses</h3>
+                        <p id="courseCount">Loading...</p>
+                        <span class="stat-description">Available academic courses</span>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon departments-icon">▣</div>
+                            <span class="stat-label">DEPARTMENTS</span>
+                        </div>
+
+                        <h3>Total Departments</h3>
+                        <p id="departmentCount">Loading...</p>
+                        <span class="stat-description">Registered departments</span>
+                    </div>
+
+                </div>
+
+                <!-- QUICK ACCESS -->
+                <div class="section-heading quick-heading">
+                    <div>
+                        <h2>Quick Access</h2>
+                        <p>Go directly to a management module</p>
+                    </div>
+                </div>
+
+                <div class="quick-access-grid">
+
+                    <a href="students.html" class="quick-access-card">
+                        <div class="quick-icon">♙</div>
+                        <div>
+                            <h3>Students Management</h3>
+                            <p>View and manage student records</p>
+                        </div>
+                        <span class="quick-arrow">→</span>
+                    </a>
+
+                    <a href="courses.html" class="quick-access-card">
+                        <div class="quick-icon">▤</div>
+                        <div>
+                            <h3>Courses Management</h3>
+                            <p>View and manage academic courses</p>
+                        </div>
+                        <span class="quick-arrow">→</span>
+                    </a>
+
+                    <a href="departments.html" class="quick-access-card">
+                        <div class="quick-icon">▣</div>
+                        <div>
+                            <h3>Departments Management</h3>
+                            <p>View and manage departments</p>
+                        </div>
+                        <span class="quick-arrow">→</span>
+                    </a>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    ADMS Student Management System
+                    <span>Powered by Supabase</span>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
