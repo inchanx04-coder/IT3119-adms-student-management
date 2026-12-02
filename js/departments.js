@@ -1,4 +1,4 @@
-
+import { supabaseClient } from "../src/supabaseClient.js";
 document.addEventListener("DOMContentLoaded", async () => {
 
     // =====================================

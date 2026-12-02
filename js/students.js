@@ -1,4 +1,4 @@
-
+import { supabaseClient } from "../src/supabaseClient.js";
 document.addEventListener("DOMContentLoaded", async () => {
 
     // ==========================================
@@ -69,8 +69,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             const term = search.trim();
 
             query = query.or(
-                `first_name.ilike.%${term}%,last_name.ilike.%${term}%,student_no.ilike.%${term}%`
-            );
+    `first_name.ilike.%${term}%,last_name.ilike.%${term}%,student_no.ilike.%${term}%,course.ilike.%${term}%,email.ilike.%${term}%`
+);
         }
 
         const { data: students, error } = await query;

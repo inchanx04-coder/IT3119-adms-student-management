@@ -1,4 +1,6 @@
 
+import { supabaseClient } from "../src/supabaseClient.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
     const studentCount = document.getElementById("studentCount");
     const courseCount = document.getElementById("courseCount");
@@ -6,11 +8,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const logoutButton = document.getElementById("logoutButton");
 
     try {
-        // Check Supabase initialization
-        if (typeof supabaseClient === "undefined") {
-            throw new Error("Supabase client is not initialized. Check js/supabase.js.");
-        }
-
         // Check login session
         const { data, error } = await supabaseClient.auth.getSession();
 
