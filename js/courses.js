@@ -446,7 +446,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        window.location.href = "index.html";
+        window.location.href = "logout.html";
 
     });
 

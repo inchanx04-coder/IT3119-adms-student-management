@@ -491,7 +491,7 @@ row.appendChild(actionCell);
 
         }
 
-        window.location.href = "index.html";
+        window.location.href = "logout.html";
 
     });
 
