@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             '<tr><td colspan="8">Loading students...</td></tr>';
 
         let query = supabaseClient
-            .from("celjohn")
+            .from("students")
             .select(`
                 id,
                 student_no,
@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 try {
 
                     const { error } = await supabaseClient
-                        .from("celjohn")
+                        .from("students")
                         .delete()
                         .eq("id", student.id);
 
@@ -316,7 +316,7 @@ row.appendChild(actionCell);
         try {
 
             const { error } = await supabaseClient
-                .from("celjohn")
+                .from("students")
                 .insert([newStudent]);
 
             if (error) throw error;
@@ -388,7 +388,7 @@ row.appendChild(actionCell);
         try {
 
             const { error } = await supabaseClient
-                .from("celjohn")
+                .from("students")
                 .update(updatedStudent)
                 .eq("id", studentId);
 
