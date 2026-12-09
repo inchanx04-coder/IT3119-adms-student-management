@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             '<tr><td colspan="4">Loading departments...</td></tr>';
 
         let query = supabaseClient
-            .from("departments")
+            .from("department")
             .select("department_id, department_name, created_at")
             .order("department_id", { ascending: true });
 
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!confirmed) return;
 
                 const { error: deleteError } = await supabaseClient
-                    .from("departments")
+                    .from("department")
                     .delete()
                     .eq("department_id", department.department_id);
 
@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const { error } = await supabaseClient
-            .from("departments")
+            .from("department")
             .insert([
                 {
                     department_name: name
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const { error } = await supabaseClient
-            .from("departments")
+            .from("department")
             .update({
                 department_name: name
             })
