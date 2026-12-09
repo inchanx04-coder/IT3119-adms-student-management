@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Get student count
         const students = await supabaseClient
-            .from("students")
+            .from("celjohn")
             .select("*", { count: "exact", head: true });
 
         if (students.error) throw students.error;
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Get department count
         const departments = await supabaseClient
-            .from("departments")
+            .from("department")
             .select("*", { count: "exact", head: true });
 
         if (departments.error) throw departments.error;
