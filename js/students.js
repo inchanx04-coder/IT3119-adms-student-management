@@ -51,9 +51,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             '<tr><td colspan="8">Loading students...</td></tr>';
 
         let query = supabaseClient
-            .from("students")
+            .from("celjohn")
             .select(`
-                student_id,
+                id,
                 student_no,
                 first_name,
                 last_name,
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 year_level,
                 email
             `)
-            .order("student_id", { ascending: true });
+            .order("id", { ascending: true });
 
         // Search functionality
         if (search.trim() !== "") {
@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const row = document.createElement("tr");
 
             const values = [
-                student.student_id,
+                student.id,
                 student.student_no,
                 student.first_name,
                 student.last_name,
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             editButton.addEventListener("click", () => {
 
                 document.getElementById("editStudentId").value =
-                    student.student_id;
+                    student.id;
 
                 document.getElementById("editStudentNo").value =
                     student.student_no ?? "";
@@ -198,9 +198,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 try {
 
                     const { error } = await supabaseClient
-                        .from("students")
+                        .from("celjohn")
                         .delete()
-                        .eq("student_id", student.student_id);
+                        .eq("id", student.id);
 
                     if (error) throw error;
 
@@ -316,7 +316,7 @@ row.appendChild(actionCell);
         try {
 
             const { error } = await supabaseClient
-                .from("students")
+                .from("celjohn")
                 .insert([newStudent]);
 
             if (error) throw error;
@@ -388,9 +388,9 @@ row.appendChild(actionCell);
         try {
 
             const { error } = await supabaseClient
-                .from("students")
+                .from("celjohn")
                 .update(updatedStudent)
-                .eq("student_id", studentId);
+                .eq("id", studentId);
 
             if (error) throw error;
 
