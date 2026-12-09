@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Get department count
         const departments = await supabaseClient
-            .from("department")
+            .from("departments")
             .select("*", { count: "exact", head: true });
 
         if (departments.error) throw departments.error;
